@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-074844-15CC-fillman-lim-gap-rich-set-closure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a set gap-rich when it satisfies the Schrödinger transfer matrix criterion below. Which, if any, of the following closure assertions holds?\n\n1. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the union $X_1\\cup X_2$ is gap-rich.\n2. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the Minkowski sum $X_1+X_2=\\{x+y:x\\in X_1,\\ y\\in X_2\\}$ is gap-rich.\n3. For all positive integers $k,\\ell$ and all gap-rich sets $X_1\\subseteq\\mathbb{R}^k$ and $X_3\\subseteq\\mathbb{R}^{\\ell}$, the Cartesian product $X_1\\times X_3$ is gap-rich as a subset of $\\mathbb{R}^{k+\\ell}$, with the coordinates of $X_1$ first.\n\nThe Lean target asserts that at least one of the three universal closure assertions holds.",
+          "title": "Fillman–Lim Question 2 on closure of gap-rich sets",
+          "value": "The question asks which set operations preserve the ability to open a spectral gap at any energy outside a discrete exceptional set by arbitrarily small periodic changes of the potential blocks."
+        },
+        "zh": {
+          "statement": "若一个集合满足下文的薛定谔转移矩阵判据，就称它为富谱隙集合。以下三条封闭性断言中，有哪一条成立？\n\n1. 对每个正整数 $k$ 以及任意富谱隙集合 $X_1,X_2\\subseteq\\mathbb{R}^k$，并集 $X_1\\cup X_2$ 是富谱隙集合。\n2. 对每个正整数 $k$ 以及任意富谱隙集合 $X_1,X_2\\subseteq\\mathbb{R}^k$，Minkowski 和集 $X_1+X_2=\\{x+y:x\\in X_1,\\ y\\in X_2\\}$ 是富谱隙集合。\n3. 对任意正整数 $k,\\ell$ 以及任意富谱隙集合 $X_1\\subseteq\\mathbb{R}^k$ 和 $X_3\\subseteq\\mathbb{R}^{\\ell}$，笛卡尔积 $X_1\\times X_3$ 作为 $\\mathbb{R}^{k+\\ell}$ 的子集是富谱隙集合，其中 $X_1$ 的坐标排在前面。\n\nLean 目标断言这三条全称封闭性断言中至少一条成立。",
+          "title": "Fillman–Lim 问题 2：富谱隙集合对并集、和集与笛卡尔积的封闭性",
+          "value": "这个问题考察哪些集合运算保持以下性质：对离散例外集之外的任意能量，通过对势块序列施加任意小的周期扰动，可以在该能量处打开谱隙。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jake Fillman",
+          "Yi-Sheng Lim"
+        ],
+        "locator": "§6, Question 2, p. 20, including the three operations and the paragraph immediately following the question.",
+        "path": "README.md",
+        "prior_credit": "Fillman and Lim pose the unrestricted question and point to positive results under additional hypotheses. The pinned TrureTuring theorem refutes all three unrestricted closure assertions. It uses dimension 5 for the union, dimension 3 for the sum, and two dimension-5 factors for the Cartesian product.",
+        "revision": "42555836533e7dbf286422bee3076e8ff023908e",
+        "sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307"
+      },
+      "state": "preparing",
+      "target_digest": "7fa4e647cbc6345ab0f4cf3a969d0411e60605f781caa6393879d16404821298"
+    }
+  }
 }
