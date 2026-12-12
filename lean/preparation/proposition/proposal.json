@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the union $X_1\\cup X_2$ is gap-rich.",
+      "id": "union",
+      "lean_fragment": "  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ ∪ X₂)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the Minkowski sum $X_1+X_2=\\{x+y:x\\in X_1,\\ y\\in X_2\\}$ is gap-rich.",
+      "id": "minkowski-sum",
+      "lean_fragment": "  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ + X₂)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For all positive integers $k,\\ell$ and all gap-rich sets $X_1\\subseteq\\mathbb{R}^k$ and $X_3\\subseteq\\mathbb{R}^{\\ell}$, the Cartesian product $X_1\\times X_3$ is gap-rich as a subset of $\\mathbb{R}^{k+\\ell}$, with the coordinates of $X_1$ first.",
+      "id": "cartesian-product",
+      "lean_fragment": "  (∀ k ℓ : ℕ, 0 < k → 0 < ℓ →\n    ∀ (X₁ : Set (EuclideanSpace ℝ (Fin k))) (X₃ : Set (EuclideanSpace ℝ (Fin ℓ))),\n      fillmanLimGapRich X₁ → fillmanLimGapRich X₃ →\n        fillmanLimGapRich (fillmanLimCartesianProduct X₁ X₃))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asserts that at least one of the three universal closure assertions holds.",
+      "id": "closure-disjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ ∪ X₂)) ∨\n  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ + X₂)) ∨\n  (∀ k ℓ : ℕ, 0 < k → 0 < ℓ →\n    ∀ (X₁ : Set (EuclideanSpace ℝ (Fin k))) (X₃ : Set (EuclideanSpace ℝ (Fin ℓ))),\n      fillmanLimGapRich X₁ → fillmanLimGapRich X₃ →\n        fillmanLimGapRich (fillmanLimCartesianProduct X₁ X₃))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word over $X\\subseteq\\mathbb{R}^k$ is a finite, nonempty sequence of blocks in $X$. For words $w=(w_0,\\dots,w_{m-1})$ and $y=(y_0,\\dots,y_{n-1})$, define their periodic distance by\n$$\nd(w,y)=\\max_{0\\le j<mn}\\lVert w_{j\\bmod m}-y_{j\\bmod n}\\rVert_2.\n$$",
+      "id": "periodic-distance",
+      "lean_fragment": "structure FillmanLimGapRichWord (Y : Type) where\n  length : ℕ+\n  letter : Fin (length : ℕ) → Y\n\ndef fillmanLimPeriodicLetter {Y : Type} (x : FillmanLimGapRichWord Y) (j : ℕ) : Y :=\n  x.letter ⟨j % (x.length : ℕ), Nat.mod_lt _ x.length.pos⟩\n\nnoncomputable def fillmanLimWordDistance {Y : Type} [MetricSpace Y]\n    (x y : FillmanLimGapRichWord Y) : ℝ :=\n  (Finset.range ((x.length : ℕ) * (y.length : ℕ))).sup'\n    (Finset.nonempty_range_iff.mpr (Nat.ne_of_gt (Nat.mul_pos x.length.pos y.length.pos)))\n    (fun j => dist (fillmanLimPeriodicLetter x j) (fillmanLimPeriodicLetter y j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a scalar $a$ and energy $E\\in\\mathbb{R}$, set\n$$\nT_E(a)=\\begin{pmatrix} E-a & -1 \\\\ 1 & 0\\end{pmatrix}.\n$$",
+      "id": "scalar-transfer",
+      "lean_fragment": "noncomputable def fillmanLimTransfer (x E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![E - x, -1; 1, 0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $y$ of $n$ blocks, concatenate their coordinates in order to obtain $(a_1,\\dots,a_{kn})$ and set $T_E(y)=T_E(a_{kn})\\cdots T_E(a_1)$.",
+      "id": "word-transfer",
+      "lean_fragment": "noncomputable def fillmanLimExtend {Y : Type}\n    (A : Y → ℝ → Matrix (Fin 2) (Fin 2) ℝ)\n    (x : FillmanLimGapRichWord Y) (E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (List.ofFn x.letter).foldl (fun M y => A y E * M) 1\n\nnoncomputable def fillmanLimTransfer (x E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![E - x, -1; 1, 0]\n\nnoncomputable def fillmanLimBlockTransfer {k : ℕ}\n    (x : EuclideanSpace ℝ (Fin k)) (E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (List.ofFn (fun i : Fin k => x i)).foldl (fun M a => fillmanLimTransfer a E * M) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $X$ is gap-rich if there is a discrete set $S\\subseteq\\mathbb{R}$ such that for every $E\\in\\mathbb{R}\\setminus S$, every word $w$ over $X$, and every $\\varepsilon>0$, there is a word $y$ over $X$ with $d(w,y)<\\varepsilon$ and $|\\operatorname{tr} T_E(y)|>2$. The length of $y$ can be any positive integer.",
+      "id": "gap-richness",
+      "lean_fragment": "def fillmanLimWordOver {Y : Type} (X : Set Y) (x : FillmanLimGapRichWord Y) : Prop :=\n  ∀ i : Fin (x.length : ℕ), x.letter i ∈ X\n\ndef fillmanLimGapRichWithExceptionalSet {k : ℕ}\n    (X : Set (EuclideanSpace ℝ (Fin k))) (S : Set ℝ) : Prop :=\n  IsDiscrete S ∧\n    ∀ E : ℝ, E ∉ S →\n      ∀ x : FillmanLimGapRichWord (EuclideanSpace ℝ (Fin k)), fillmanLimWordOver X x →\n        ∀ ε : ℝ, 0 < ε →\n          ∃ y : FillmanLimGapRichWord (EuclideanSpace ℝ (Fin k)),\n            fillmanLimWordOver X y ∧ fillmanLimWordDistance x y < ε ∧\n              2 < |Matrix.trace (fillmanLimExtend fillmanLimBlockTransfer y E)|\n\ndef fillmanLimGapRich {k : ℕ} (X : Set (EuclideanSpace ℝ (Fin k))) : Prop :=\n  ∃ S : Set ℝ, fillmanLimGapRichWithExceptionalSet X S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42555836533e7dbf286422bee3076e8ff023908e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the three universal preservation assertions in a single disjunction and spells out the periodic word metric and the Schrödinger transfer criterion used by each assertion.",
+      "credit": "Jake Fillman and Yi-Sheng Lim posed Question Two in their paper on gap rich sets. A later Trureturing formalization supplies a counterexample for each of the three operations.",
+      "motivation": "The authors ask whether arbitrarily small periodic perturbations that open spectral gaps remain available when admissible potential blocks are combined by union, Minkowski sum or ordered Cartesian product.",
+      "statement": "Call a set gap-rich when it satisfies the Schrödinger transfer matrix criterion below. Which, if any, of the following closure assertions holds?\n\n1. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the union $X_1\\cup X_2$ is gap-rich.\n2. For every positive integer $k$ and all gap-rich sets $X_1,X_2\\subseteq\\mathbb{R}^k$, the Minkowski sum $X_1+X_2=\\{x+y:x\\in X_1,\\ y\\in X_2\\}$ is gap-rich.\n3. For all positive integers $k,\\ell$ and all gap-rich sets $X_1\\subseteq\\mathbb{R}^k$ and $X_3\\subseteq\\mathbb{R}^{\\ell}$, the Cartesian product $X_1\\times X_3$ is gap-rich as a subset of $\\mathbb{R}^{k+\\ell}$, with the coordinates of $X_1$ first.\n\nThe Lean target asserts that at least one of the three universal closure assertions holds.",
+      "title": "Fillman–Lim Question 2 on closure of gap-rich sets"
+    },
+    "zh": {
+      "contribution": "形式化目标把三项全称封闭性断言写成析取，并明确给出周期词距离与薛定谔转移矩阵判据，供三个分支共用。",
+      "credit": "Jake Fillman 与 Yi-Sheng Lim 在关于富谱隙集合的论文中提出问题二。Trureturing 随后形式化了分别否证三项封闭性断言的反例。",
+      "motivation": "原题考察合并势块集合之后，在离散例外能量集之外，能否继续通过任意小的周期扰动打开谱隙。所问运算是并集、闵可夫斯基和及有序笛卡尔积。",
+      "statement": "若一个集合满足下文的薛定谔转移矩阵判据，就称它为富谱隙集合。以下三条封闭性断言中，有哪一条成立？\n\n1. 对每个正整数 $k$ 以及任意富谱隙集合 $X_1,X_2\\subseteq\\mathbb{R}^k$，并集 $X_1\\cup X_2$ 是富谱隙集合。\n2. 对每个正整数 $k$ 以及任意富谱隙集合 $X_1,X_2\\subseteq\\mathbb{R}^k$，Minkowski 和集 $X_1+X_2=\\{x+y:x\\in X_1,\\ y\\in X_2\\}$ 是富谱隙集合。\n3. 对任意正整数 $k,\\ell$ 以及任意富谱隙集合 $X_1\\subseteq\\mathbb{R}^k$ 和 $X_3\\subseteq\\mathbb{R}^{\\ell}$，笛卡尔积 $X_1\\times X_3$ 作为 $\\mathbb{R}^{k+\\ell}$ 的子集是富谱隙集合，其中 $X_1$ 的坐标排在前面。\n\nLean 目标断言这三条全称封闭性断言中至少一条成立。",
+      "title": "Fillman–Lim 问题 2：富谱隙集合对并集、和集与笛卡尔积的封闭性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-074844-15CC-fillman-lim-gap-rich-set-closure",
+  "review_scope": {
+    "boundary_cases": "The word metric compares a nonempty finite range, dimension zero is excluded, and distinct positive input and witness lengths are allowed. Empty alphabet and empty exceptional set cases follow the source definitions.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asserts that at least one of union, Minkowski addition and ordered Cartesian product universally preserves gap richness for the specified inputs.",
+      "correspondence": "Periodic indexing translates the source repeated words, the matrix folds reproduce its concatenation rule and the ordered block embedding gives the product in the combined Euclidean dimension.",
+      "definitions": "The target specializes the source word model and the periodic distance to Euclidean potential blocks. It uses the scalar Schrödinger transfers, their reverse ordered product and the source trace test for hyperbolicity.",
+      "hypotheses": "Positive dimensions and gap richness of the relevant input alphabets are the closure hypotheses. For gap richness, one discrete exceptional set works across all outside energies and all positive tolerances.",
+      "reviewer": "site-review-kOWvPOTSSSfQi0Y3Vpdedx_cNe6YIYXxGcNeSiTmbZA",
+      "scope": "This target covers all three operations within Question Two. The classification of perfect gap rich sets is separately posed as Question One on page nineteen.",
+      "source_statement": "Fillman and Lim Question Two on page twenty asks whether any of the three set operations universally preserves gap richness. The paragraph that follows identifies restricted positive results."
+    },
+    "dependencies": "Definitions Two Point One through Two Point Three, Two Point Seven and Two Point Nine provide the mathematical input. The frozen target uses only Mathlib, while the later disproof is cited separately at its fixed Trureturing declaration.",
+    "domains": "Alphabets are arbitrary subsets of Euclidean spaces of positive dimension. Words have positive finite lengths and energy and tolerance are real.",
+    "nonvacuity": "The source proves in dimension one that crowded sets are gap rich, supplying admissible inputs. The formal variables also range over all higher positive dimensions and all real energies outside their stated discrete sets.",
+    "preparer": "site-publication-42555836533e7dbf286422bee3076e8ff023908e",
+    "reviewer": "site-review-kOWvPOTSSSfQi0Y3Vpdedx_cNe6YIYXxGcNeSiTmbZA",
+    "source_sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307",
+    "target_digest": "7fa4e647cbc6345ab0f4cf3a969d0411e60605f781caa6393879d16404821298"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jake Fillman",
+      "Yi-Sheng Lim"
+    ],
+    "locator": "§6, Question 2, p. 20, including the three operations and the paragraph immediately following the question.",
+    "path": "README.md",
+    "prior_credit": "Fillman and Lim pose the unrestricted question and point to positive results under additional hypotheses. The pinned TrureTuring theorem refutes all three unrestricted closure assertions. It uses dimension 5 for the union, dimension 3 for the sum, and two dimension-5 factors for the Cartesian product.",
+    "revision": "42555836533e7dbf286422bee3076e8ff023908e",
+    "sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307"
+  },
+  "source_digest": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307",
+  "sources": {
+    "README.md": {
+      "sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped Topology Pointwise\n\nstructure FillmanLimGapRichWord (Y : Type) where\n  length : ℕ+\n  letter : Fin (length : ℕ) → Y\n\ndef fillmanLimPeriodicLetter {Y : Type} (x : FillmanLimGapRichWord Y) (j : ℕ) : Y :=\n  x.letter ⟨j % (x.length : ℕ), Nat.mod_lt _ x.length.pos⟩\n\nnoncomputable def fillmanLimWordDistance {Y : Type} [MetricSpace Y]\n    (x y : FillmanLimGapRichWord Y) : ℝ :=\n  (Finset.range ((x.length : ℕ) * (y.length : ℕ))).sup'\n    (Finset.nonempty_range_iff.mpr (Nat.ne_of_gt (Nat.mul_pos x.length.pos y.length.pos)))\n    (fun j => dist (fillmanLimPeriodicLetter x j) (fillmanLimPeriodicLetter y j))\n\nnoncomputable def fillmanLimExtend {Y : Type}\n    (A : Y → ℝ → Matrix (Fin 2) (Fin 2) ℝ)\n    (x : FillmanLimGapRichWord Y) (E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (List.ofFn x.letter).foldl (fun M y => A y E * M) 1\n\nnoncomputable def fillmanLimTransfer (x E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![E - x, -1; 1, 0]\n\nnoncomputable def fillmanLimBlockTransfer {k : ℕ}\n    (x : EuclideanSpace ℝ (Fin k)) (E : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (List.ofFn (fun i : Fin k => x i)).foldl (fun M a => fillmanLimTransfer a E * M) 1\n\ndef fillmanLimWordOver {Y : Type} (X : Set Y) (x : FillmanLimGapRichWord Y) : Prop :=\n  ∀ i : Fin (x.length : ℕ), x.letter i ∈ X\n\ndef fillmanLimGapRichWithExceptionalSet {k : ℕ}\n    (X : Set (EuclideanSpace ℝ (Fin k))) (S : Set ℝ) : Prop :=\n  IsDiscrete S ∧\n    ∀ E : ℝ, E ∉ S →\n      ∀ x : FillmanLimGapRichWord (EuclideanSpace ℝ (Fin k)), fillmanLimWordOver X x →\n        ∀ ε : ℝ, 0 < ε →\n          ∃ y : FillmanLimGapRichWord (EuclideanSpace ℝ (Fin k)),\n            fillmanLimWordOver X y ∧ fillmanLimWordDistance x y < ε ∧\n              2 < |Matrix.trace (fillmanLimExtend fillmanLimBlockTransfer y E)|\n\ndef fillmanLimGapRich {k : ℕ} (X : Set (EuclideanSpace ℝ (Fin k))) : Prop :=\n  ∃ S : Set ℝ, fillmanLimGapRichWithExceptionalSet X S\n\ndef fillmanLimCartesianProduct {k ℓ : ℕ}\n    (X₁ : Set (EuclideanSpace ℝ (Fin k))) (X₃ : Set (EuclideanSpace ℝ (Fin ℓ))) :\n    Set (EuclideanSpace ℝ (Fin (k + ℓ))) :=\n  {z | ∃ x : EuclideanSpace ℝ (Fin k), x ∈ X₁ ∧\n    ∃ y : EuclideanSpace ℝ (Fin ℓ), y ∈ X₃ ∧\n      z = WithLp.toLp 2 (Fin.append (WithLp.ofLp x) (WithLp.ofLp y))}\n\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ ∪ X₂)) ∨\n  (∀ k : ℕ, 0 < k → ∀ X₁ X₂ : Set (EuclideanSpace ℝ (Fin k)),\n    fillmanLimGapRich X₁ → fillmanLimGapRich X₂ → fillmanLimGapRich (X₁ + X₂)) ∨\n  (∀ k ℓ : ℕ, 0 < k → 0 < ℓ →\n    ∀ (X₁ : Set (EuclideanSpace ℝ (Fin k))) (X₃ : Set (EuclideanSpace ℝ (Fin ℓ))),\n      fillmanLimGapRich X₁ → fillmanLimGapRich X₃ →\n        fillmanLimGapRich (fillmanLimCartesianProduct X₁ X₃))\n",
+    "state": "preparing",
+    "target_digest": "7fa4e647cbc6345ab0f4cf3a969d0411e60605f781caa6393879d16404821298"
+  },
+  "target_id": "proposition"
+}

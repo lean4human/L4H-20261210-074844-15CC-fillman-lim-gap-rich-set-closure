@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded. Empty alphabets and equal alphabets are admitted by the stated quantifiers.",
+      "clause": "union",
+      "conclusion": "This branch asks whether the union of each such pair is gap rich in the common dimension.",
+      "definitions": "The set union admits precisely the blocks belonging to either input alphabet and uses the same transfer map as the inputs.",
+      "dependencies": "The branch uses EuclideanSpace, the ordinary set union and the fixed Schrödinger gap richness definition.",
+      "hypotheses": "The dimension is positive and each input alphabet separately satisfies the full gap richness predicate.",
+      "nonvacuity": "The authors give crowded subsets of the real line as gap rich, so there are admissible pairs of nonempty alphabets.",
+      "quantifiers": "Every positive natural dimension and every pair of subsets in the same Euclidean space are quantified within this branch.",
+      "scope_and_credit": "This is the union part of Fillman and Lim Question Two on page twenty. The paper gives positive results under extra conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal alphabets are allowed, and a sum with an empty alphabet is empty under pointwise addition.",
+      "clause": "minkowski-sum",
+      "conclusion": "The resulting Minkowski sum must be gap rich for every pair covered by those hypotheses.",
+      "definitions": "Pointwise set addition forms the alphabet of all sums of a block from the first input and a block from the second.",
+      "dependencies": "The Pointwise scope selects set addition using the additive structure of the common Euclidean space.",
+      "hypotheses": "Both alphabets are gap rich individually and their blocks belong to one common Euclidean space of positive dimension.",
+      "nonvacuity": "Pairs of crowded subsets in dimension one satisfy the hypotheses by the source corollary and yield actual sums.",
+      "quantifiers": "The branch quantifies every positive dimension and every pair of gap rich alphabets in that same dimension.",
+      "scope_and_credit": "This is the sum expression in Fillman and Lim Question Two. Its general form allows unrelated exceptional sets for the two inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions may coincide. If either factor is empty then the product has no blocks, and zero factor dimensions are excluded.",
+      "clause": "cartesian-product",
+      "conclusion": "The ordered Cartesian product must be gap rich as an alphabet in Euclidean space of dimension given by the sum of the two dimensions.",
+      "definitions": "The product set uses Fin.append to place each first block before its second block and retains the Euclidean norm in the sum dimension.",
+      "dependencies": "The product uses Fin.append and the Euclidean space wrappers to realize the ordinary ordered inclusion in the combined dimension.",
+      "hypotheses": "Both factors satisfy gap richness in their own dimensions, with positivity of the two dimensions imposed separately.",
+      "nonvacuity": "There are nonempty dimension one factors by Corollary One Point Two, and their product gives a genuine dimension two alphabet.",
+      "quantifiers": "Both positive dimensions are universal and may differ, and the two alphabets are universally quantified in their respective spaces.",
+      "scope_and_credit": "The first and third alphabets in Fillman and Lim Question Two supply the ordered factors, as in the written product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A failure in one permitted dimension refutes the corresponding branch. A negation of the disjunction must refute all three.",
+      "clause": "closure-disjunction",
+      "conclusion": "The proposition is true exactly when at least one of the three operations preserves gap richness universally.",
+      "definitions": "The three branches concern ordinary union, Minkowski addition and ordered Cartesian product of gap rich alphabets.",
+      "dependencies": "The disjunction uses the three closure assertions in the preceding clauses and their common definition of gap richness.",
+      "hypotheses": "Each branch has its own positive dimensions and gap rich operands. The unused alphabet does not appear in that branch.",
+      "nonvacuity": "The universal assertions concern admissible pairs in positive dimensions, and the three input tests are mathematically substantive.",
+      "quantifiers": "Each whole universally quantified closure assertion occupies one branch of the outer disjunction.",
+      "scope_and_credit": "Fillman and Lim ask which operations preserve gap richness. The fixed Trureturing result supplies separate counterexamples for all three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite range is nonempty even at length one. Equal lengths give the ordinary maximum of blockwise distances.",
+      "clause": "periodic-distance",
+      "conclusion": "The comparison returns the largest distance of corresponding repeated blocks across the product of the two lengths.",
+      "definitions": "Taking each index modulo the length realizes repetition, and the finite supremum of Euclidean distances is the displayed maximum.",
+      "dependencies": "The metric uses positive naturals, zero based finite indices, modular remainders and the ordinary Euclidean metric on blocks.",
+      "hypotheses": "Both lengths are positive, the letters lie in an ambient metric space, and the gap richness clause checks alphabet membership.",
+      "nonvacuity": "For lengths two and three the index range contains six positions, so it compares every position in the repeated words.",
+      "quantifiers": "The metric applies to any two words of positive lengths and compares every position in one common period.",
+      "scope_and_credit": "Definition Two Point Two and equation Two Point One on page five define the same metric with one based indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula remains defined when the energy equals the coordinate, with a zero in the top left position.",
+      "clause": "scalar-transfer",
+      "conclusion": "The defined matrix is the scalar transfer matrix used to form the transfer of a word at a fixed energy.",
+      "definitions": "Its first row is energy minus the potential coordinate followed by minus one, and its second row is one followed by zero.",
+      "dependencies": "The fixed two by two real matrix type stores the entries, and the subsequent product retains determinant one.",
+      "hypotheses": "The scalar potential and energy are real. The entries give determinant one for every choice of these arguments.",
+      "nonvacuity": "The real entries vary with the energy and potential while determinant one keeps each matrix invertible.",
+      "quantifiers": "The displayed matrix is defined for every real potential coordinate and every real energy.",
+      "scope_and_credit": "This matches Fillman and Lim Definition Two Point Nine and equation Two Point Three on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one coordinate, one block word the product is the scalar matrix itself. Longer words retain the same order convention.",
+      "clause": "word-transfer",
+      "conclusion": "The resulting matrix is the reverse ordered product of the scalar transfers of the flattened coordinate sequence.",
+      "definitions": "Within each block and across blocks, a later transfer multiplies the accumulated product on the left.",
+      "dependencies": "The product uses both list folds from the identity matrix and the scalar transfer matrix in the preceding clause.",
+      "hypotheses": "Each block has the common alphabet dimension and every scalar transfer uses the same energy throughout the word.",
+      "nonvacuity": "With two coordinates the second coordinate supplies the left factor, so the product order has an observable meaning.",
+      "quantifiers": "Every positive length word of blocks and every real energy are allowed. Each block contributes all its coordinates in order.",
+      "scope_and_credit": "Definition Two Point Three and equation Two Point Two on page five govern concatenation in Definition Two Point Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exceptional set may be empty. Inputs and witnesses are nonempty words and the witness length may differ from the input length.",
+      "clause": "gap-richness",
+      "conclusion": "The witness letters stay in the alphabet, the periodic distance is strictly below the tolerance and the absolute trace is strictly above two.",
+      "definitions": "Word membership means that all letters are in the alphabet, and hyperbolicity for these determinant one matrices is strict absolute trace greater than two.",
+      "dependencies": "This predicate uses the periodic metric, the ordered transfer product, the induced discrete topology of the exceptional set and the trace criterion.",
+      "hypotheses": "The energy is outside the given discrete set, each input letter is admissible and the tolerance is strictly positive.",
+      "nonvacuity": "For a nonempty alphabet, one letter words are admissible inputs. Discreteness also leaves real energies to which the witness condition applies.",
+      "quantifiers": "There is one discrete exceptional set for the alphabet. For every other energy, every input word and every positive tolerance, a witness word exists.",
+      "scope_and_credit": "The criterion specializes Fillman and Lim Definitions Two Point One, Two Point Seven and Two Point Nine to Schrödinger potential blocks.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c56302627e881f2ddc2d73b5111ab68af4629a6910c648cdf0340124d19600e2",
+  "repository": "lean4human/L4H-20261210-074844-15CC-fillman-lim-gap-rich-set-closure",
+  "reviewer_operation": "site-review-kOWvPOTSSSfQi0Y3Vpdedx_cNe6YIYXxGcNeSiTmbZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Two in Section Six on page twenty names exactly three operations. Each has a branch with its own positive dimensions and admissible operands, and the full target asks if any branch holds universally. The definitions of admissible words, periodic distance, scalar and word transfers, the discrete exceptional set and the strict hyperbolicity test are all anchored in the manuscript and correspond to the source definitions. The restricted affirmative results cited just after the question have additional assumptions. Question One on page nineteen is a separate classification question.",
+  "source_digest": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307",
+  "target_id": "proposition"
+}
