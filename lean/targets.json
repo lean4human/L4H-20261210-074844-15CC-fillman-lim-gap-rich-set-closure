@@ -24,6 +24,30 @@
           "value": "这个问题考察哪些集合运算保持以下性质：对离散例外集之外的任意能量，通过对势块序列施加任意小的周期扰动，可以在该能量处打开谱隙。"
         }
       },
+      "review": {
+        "boundary_cases": "The word metric compares a nonempty finite range, dimension zero is excluded, and distinct positive input and witness lengths are allowed. Empty alphabet and empty exceptional set cases follow the source definitions.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asserts that at least one of union, Minkowski addition and ordered Cartesian product universally preserves gap richness for the specified inputs.",
+          "correspondence": "Periodic indexing translates the source repeated words, the matrix folds reproduce its concatenation rule and the ordered block embedding gives the product in the combined Euclidean dimension.",
+          "definitions": "The target specializes the source word model and the periodic distance to Euclidean potential blocks. It uses the scalar Schrödinger transfers, their reverse ordered product and the source trace test for hyperbolicity.",
+          "hypotheses": "Positive dimensions and gap richness of the relevant input alphabets are the closure hypotheses. For gap richness, one discrete exceptional set works across all outside energies and all positive tolerances.",
+          "reviewer": "site-review-kOWvPOTSSSfQi0Y3Vpdedx_cNe6YIYXxGcNeSiTmbZA",
+          "scope": "This target covers all three operations within Question Two. The classification of perfect gap rich sets is separately posed as Question One on page nineteen.",
+          "source_statement": "Fillman and Lim Question Two on page twenty asks whether any of the three set operations universally preserves gap richness. The paragraph that follows identifies restricted positive results."
+        },
+        "dependencies": "Definitions Two Point One through Two Point Three, Two Point Seven and Two Point Nine provide the mathematical input. The frozen target uses only Mathlib, while the later disproof is cited separately at its fixed Trureturing declaration.",
+        "domains": "Alphabets are arbitrary subsets of Euclidean spaces of positive dimension. Words have positive finite lengths and energy and tolerance are real.",
+        "evidence": {
+          "audit_sha256": "b719d98c1011461b7e56a9294ac3d2fa45c5bb43b3f092a052a191456094e44d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c56302627e881f2ddc2d73b5111ab68af4629a6910c648cdf0340124d19600e2"
+        },
+        "nonvacuity": "The source proves in dimension one that crowded sets are gap rich, supplying admissible inputs. The formal variables also range over all higher positive dimensions and all real energies outside their stated discrete sets.",
+        "preparer": "site-publication-42555836533e7dbf286422bee3076e8ff023908e",
+        "reviewer": "site-review-kOWvPOTSSSfQi0Y3Vpdedx_cNe6YIYXxGcNeSiTmbZA",
+        "source_sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307",
+        "target_digest": "7fa4e647cbc6345ab0f4cf3a969d0411e60605f781caa6393879d16404821298"
+      },
       "source": {
         "authors": [
           "Jake Fillman",
@@ -35,7 +59,7 @@
         "revision": "42555836533e7dbf286422bee3076e8ff023908e",
         "sha256": "cc2eb5cf84812b5bdcfc05c96a859ffe0e6ae61665414fa67ab53e355dea3307"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7fa4e647cbc6345ab0f4cf3a969d0411e60605f781caa6393879d16404821298"
     }
   }
